@@ -1,0 +1,12 @@
+[project]
+name = "layer-pruner"
+version = "0.1.0"
+description = "Identify and prune redundant layers from GGUF models using angular distance heuristics"
+requires-python = ">=3.10"
+dependencies = [
+    "llama-cpp-python>=0.3.0",
+    "numpy>=1.24.0",
+]
+
+[project.scripts]
+layer-pruner = "layer_pruner.cli:main"
