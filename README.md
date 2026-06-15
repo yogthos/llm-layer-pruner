@@ -1,4 +1,4 @@
-let's see how we can apply 2502.05795v5.md to qwen 3.6
+let's see how we can apply [2502.05795v5](https://arxiv.org/abs/2502.05795) to qwen 3.6
 
 You can actually prune a GGUF file right now using the standard tools that already exist in the ecosystem. The llama-quantize utility from the llama.cpp project has a built in flag specifically designed for dropping layers. When you are running your quantization command you just pass the prune layers argument followed by a comma separated list of the exact layer numbers you want to delete. For example you would pass the flag followed by 20,21,22 to strip those specific transformer blocks straight out of the model. This is a form of structured depth pruning which means the resulting GGUF file is physically smaller and requires less compute for every single forward pass. Because the research paper highlighted that the deepest layers in Pre-LN models are largely redundant you can target those specific late stage layers in your command. The tool just outputs a brand new GGUF file containing only the surviving layers and you can load that directly into your standard inference setup and enjoy the free speedup.
 
